@@ -4,111 +4,171 @@ import { Canvas } from "@react-three/fiber";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Scene from "./Scene";
-import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   const mainRef = useRef(null);
   const sceneRef = useRef(null);
+  const sectionRefs = useRef([]);
   const [progress, setProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState(0);
 
+  // Initialize section refs
   useEffect(() => {
-    // Initialize Lenis for smooth scrolling
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Custom easing function
-      direction: "vertical",
-      gestureDirection: "vertical",
-      smooth: true,
-      smoothTouch: false,
-      touchMultiplier: 2,
+    sectionRefs.current = sectionRefs.current.slice(0, 5);
+  }, []);
+
+  // Intersection Observer to detect active section
+  useEffect(() => {
+    const options = {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.6, // Section is considered active when 60% is visible
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const index = sectionRefs.current.indexOf(entry.target);
+          if (index !== -1) {
+            setActiveSection(index);
+            // Update progress based on active section
+            const newProgress = index / (sectionRefs.current.length - 1);
+            setProgress(newProgress);
+
+            ScrollTrigger.update();
+          }
+        }
+      });
+    }, options);
+
+    // Observe all sections
+    sectionRefs.current.forEach((section) => {
+      if (section) observer.observe(section);
     });
 
-    // Update ScrollTrigger on each Lenis scroll
-    lenis.on("scroll", ScrollTrigger.update);
-
-    // Add Lenis to GSAP ticker for synchronization
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-
-    // Clean up function
     return () => {
-      lenis.destroy();
-      gsap.ticker.remove((time) => {
-        lenis.raf(time * 1000);
+      sectionRefs.current.forEach((section) => {
+        if (section) observer.unobserve(section);
       });
     };
   }, []);
 
-  // useEffect(() => {
-  //   console.log(window.innerHeight);
+  const [tl, setTl] = useState(null);
 
-  //   // Auto-scroll logic based on progress ranges
-  //   if (progress > 0 && progress < 0.25) {
-  //     window.scrollTo({
-  //       top: 0,
-  //       behavior: "smooth",
-  //     });
-  //   } else if (progress >= 0.25 && progress < 0.5) {
-  //     window.scrollTo({
-  //       top: window.innerHeight,
-  //       behavior: "smooth",
-  //     });
-  //   } else if (progress >= 0.5 && progress < 0.75) {
-  //     window.scrollTo({
-  //       top: window.innerHeight * 2,
-  //       behavior: "smooth",
-  //     });
-  //   } else if (progress >= 0.75 && progress < 1) {
-  //     window.scrollTo({
-  //       top: window.innerHeight * 3,
-  //       behavior: "smooth",
-  //     });
-  //   } else if (progress >= 1) {
-  //     window.scrollTo({
-  //       top: window.innerHeight * 4,
-  //       behavior: "smooth",
-  //     });
-  //   }
-  // }, [progress]);
-
+  // GSAP animation based on active section
   useEffect(() => {
-    gsap
+    const timeline = gsap
       .timeline({
         scrollTrigger: {
           trigger: mainRef.current,
           start: "top top",
           end: "bottom bottom",
-          scrub: 1,
+          scrub: 1, // This already provides smoothing!
           onUpdate: (self) => {
-            console.log(self.progress);
+            console.log("updated", self.progress);
             setProgress(self.progress);
           },
         },
       })
       .to(sceneRef.current, {
-        ease: "power1.inOut",
+        ease: "none",
         x: "-25vw",
         y: "100vh",
       })
       .to(sceneRef.current, {
-        ease: "power1.inOut",
+        ease: "none",
         x: "25vw",
         y: "200vh",
       })
       .to(sceneRef.current, {
-        ease: "power1.inOut",
+        ease: "none",
         x: "-25vw",
         y: "300vh",
       })
       .to(sceneRef.current, {
-        ease: "power1.inOut",
+        ease: "none",
         x: "25vw",
         y: "400vh",
       });
+
+    setTl(timeline);
+
+    return () => {
+      if (timeline) {
+        timeline.scrollTrigger.kill();
+      }
+    };
   }, []);
+
+  // Update timeline progress when active section changes - WITH SMOOTHING
+  useEffect(() => {
+    if (tl && tl.scrollTrigger) {
+      const newProgress = activeSection / (sectionRefs.current.length - 1);
+
+      // Temporarily disable scrub to set position, then re-enable
+      // tl.scrollTrigger.scrub(0); // Disable scrub temporarily
+      setTimeout(() => {
+        tl.progress(newProgress);
+        tl.scrollTrigger.update();
+      }, 500);
+      // tl.scrollTrigger.scrub(1); // Re-enable scrub for smooth scrolling
+    }
+  }, [activeSection, tl]);
+
+  const [targetProgress, setTargetProgress] = useState(0);
+
+  // Update target progress when active section changes
+  useEffect(() => {
+    const newProgress = activeSection / (sectionRefs.current.length - 1);
+    setTargetProgress(newProgress);
+  }, [activeSection]);
+
+  // Smooth progress animation
+  useEffect(() => {
+    if (!tl) return;
+
+    let animationFrame;
+    const animateProgress = () => {
+      const currentProgress = tl.progress();
+      const diff = targetProgress - currentProgress;
+
+      // If we're close enough, just set it directly
+      // if (Math.abs(diff) < 0.001) {
+      //   tl.progress(targetProgress);
+      //   tl.scrollTrigger.update();
+      //   return;
+      // }
+
+      // Gradually approach the target progress
+      const newProgress = currentProgress + diff * 0.15; // Adjust 0.1 for speed
+      // tl.progress(newProgress);
+      // tl.scrollTrigger.update();
+
+      setTimeout(() => {
+        tl.progress(newProgress);
+        tl.scrollTrigger.update();
+      }, 10);
+
+      animationFrame = requestAnimationFrame(animateProgress);
+    };
+
+    animationFrame = requestAnimationFrame(animateProgress);
+
+    return () => {
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+      }
+    };
+  }, [targetProgress, tl]);
+
+  // Function to add ref to each section
+  const addToRefs = (el) => {
+    if (el && !sectionRefs.current.includes(el)) {
+      sectionRefs.current.push(el);
+    }
+  };
 
   return (
     <main ref={mainRef} className="overflow-x-hidden">
@@ -119,22 +179,26 @@ function App() {
           </div>
         }
       >
-        <section className="relative grid place-items-center h-[100vh]">
+        {/* Section 1 */}
+        <section
+          ref={addToRefs}
+          className="relative grid place-items-center h-[100vh] sectionGeneral"
+        >
           <p className="text-white text-center absolute top-[5%] mx-4 w-fit text-8xl font-bold">
             ClimateNet
           </p>
           <button
             onClick={() => {
-              // setProgress(0);
-              window.scrollTo({
-                top: 0,
+              const firstSection = document.querySelector(".sectionGeneral");
+              firstSection.scrollIntoView({
                 behavior: "smooth",
+                block: "start",
               });
             }}
             className="bg-white fixed top-[5%] right-[5%] h-12 rounded-full text-black font-semibold z-50"
             style={{ width: 100 }}
           >
-            hello
+            {activeSection + 1}/5
           </button>
           <p className="text-white text-center absolute bottom-[5%] mx-4 w-fit text-8xl font-bold">
             Weather Station
@@ -142,24 +206,29 @@ function App() {
 
           <div ref={sceneRef} className="h-[100vh] w-[100vw] text-white">
             <Canvas>
-              <Scene progress={progress} />
+              <Scene progress={progress} activeSection={activeSection} />
             </Canvas>
           </div>
         </section>
 
+        {/* Section 2 */}
         <section
+          ref={addToRefs}
           id="rain"
-          className=" relative flex items-center justify-evenly h-[100vh]"
+          className="relative flex items-center justify-evenly h-[100vh] sectionRain"
         >
           <p className="w-[50%] border-0 border-red-700"></p>
-
           <p className="text-white w-[50%] text-center px-4 text-4xl font-semibold">
             Rain Gauge — precise measurements to keep you informed about every
             drop.
           </p>
         </section>
 
-        <section className=" relative flex items-center justify-evenly h-[100vh]">
+        {/* Section 3 */}
+        <section
+          ref={addToRefs}
+          className="relative flex items-center justify-evenly h-[100vh] sectionUV"
+        >
           <p className="text-white order-1 w-[50%] text-center px-4 text-4xl font-semibold">
             Temperature, Humidity, Pressure, Air Pollution and UV Sensors — all
             in one compact dome design.
@@ -167,16 +236,23 @@ function App() {
           <p className="w-[50%] order-2"></p>
         </section>
 
-        <section className=" relative flex items-center justify-evenly h-[100vh]">
+        {/* Section 4 */}
+        <section
+          ref={addToRefs}
+          className="relative flex items-center justify-evenly h-[100vh]"
+        >
           <p className="w-[50%] border-0 border-red-700"></p>
-
-          <p className="text-white w-[50%] text-center px-4 text-4xl font-semibold">
+          <p className="text-white w-[50%] text-center px-4 text-4xl font-semibold sectionAnemometer">
             Anemometer — accurate wind speed readings for every adventure.
           </p>
         </section>
 
-        <section className=" relative flex items-center justify-evenly h-[100vh]">
-          <p className="text-white order-1 w-[50%] text-center px-4 text-4xl font-semibold">
+        {/* Section 5 */}
+        <section
+          ref={addToRefs}
+          className="relative flex items-center justify-evenly h-[100vh]"
+        >
+          <p className="text-white order-1 w-[50%] text-center px-4 text-4xl font-semibold sectionWindVane">
             Wind Vane — reliable wind direction data to guide your way.
           </p>
           <p className="w-[50%] order-2"></p>
