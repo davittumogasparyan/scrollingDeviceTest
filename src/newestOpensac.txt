@@ -1,0 +1,180 @@
+// Weather Station 3D Model with material variables (OpenSCAD compatible)
+$fn = 50;
+
+// === MATERIAL COLOR VARIABLES ===
+metal_color        = "Silver";
+dark_metal_color   = "DimGray";
+plastic_color      = "WhiteSmoke";
+light_plastic_color= "Gainsboro";
+glass_color        = "WhiteSmoke";
+glass_alpha        = 0.3;
+black_color        = "Black";
+gray_color         = "Gray";
+lightgray_color    = "LightGray";
+
+// === MAIN ASSEMBLY ===
+weather_station();
+
+module weather_station() {
+    // Main vertical pole (350mm height)
+    translate([0, 0, 0])
+        color(dark_metal_color)
+            cylinder(h = 350, d = 16);
+    
+    // Top crossbar for sensors
+    translate([0, 0, 340])
+        top_crossbar();
+    
+    // Anemometer - LEFT
+    translate([-50, 0, 345])
+        anemometer();
+    
+    // Wind vane - RIGHT
+    translate([50, 0, 345])
+        wind_vane();
+    
+    // Middle mounting bracket
+    translate([0, 0, 280])
+        mounting_bracket(left = true);
+    
+    // Cylindrical sensor housing
+    translate([-60, 0, 250])
+        cylindrical_sensor();
+    
+    // Perpendicular rain gauge assembly
+    translate([0, 0, 180])
+    rotate([0, 0, 90]) {
+        // Mounting bracket
+        mounting_bracket(left = false);
+        
+        // Rain gauge box positioned relative to bracket
+        translate([60, 0, 35])
+            rain_gauge_box();
+    }
+}
+
+// === MODULES ===
+
+// Top crossbar
+module top_crossbar() {
+    color(metal_color) {
+        rotate([0, 90, 0]) cylinder(h = 100, d = 8, center = true);
+        translate([-50, 0, -6]) cylinder(h = 12, d = 8);
+        translate([50, 0, -6]) cylinder(h = 12, d = 8);
+    }
+}
+
+// Anemometer
+module anemometer() {
+    color(metal_color) {
+        cylinder(h = 20, d = 6);
+        translate([0, 0, 20]) sphere(d = 10);
+    }
+    // 3 rotating cups (arms + cups)
+    for (angle = [0:120:240]) {
+        rotate([0, 0, angle]) {
+            translate([0, 0, 20]) {
+                translate([15, 0, 0])
+                    rotate([0, 90, 0])
+                    color(metal_color)
+                        cylinder(h = 25, d = 3, center = true);
+                
+                translate([35, 0, 0])
+                    cup();
+            }
+        }
+    }
+}
+
+// Individual cup
+module cup() {
+    color(light_plastic_color)
+        difference() {
+            sphere(d = 18);
+            translate([0, 4, 0]) sphere(d = 17);
+        }
+}
+
+// Wind vane
+module wind_vane() {
+    color(metal_color) {
+        cylinder(h = 20, d = 6);                      // shaft
+        translate([0, 0, 20]) cylinder(h = 8, d = 10); // bearing
+        translate([0, 0, 28]) rotate([0, 90, 0]) cylinder(h = 50, d = 4, center = true); // arm
+    }
+    
+    // Tail vane (white plastic)
+    color(plastic_color)
+        translate([25, 0, 35])
+        rotate([90, 0, 0])
+        linear_extrude(height = 2, center = true)
+        circle(r = 15);
+    
+    // Head (black + gray)
+    rotate([0, 270, 0]) translate([25, 0, 28]) {
+        color(gray_color)
+            cylinder(h = 18, r1 = 6, r2 = 3);
+        translate([0, 0, -12])
+            color(gray_color)
+                cylinder(h = 12, r = 6);
+    }
+}
+
+// Mounting bracket
+module mounting_bracket(left = true) {
+    color(metal_color) {
+        difference() {
+            cylinder(h = 15, d = 25, center = true);
+            cylinder(h = 17, d = 17, center = true);
+        }
+        
+        side = left ? -1 : 1;
+        translate([side * 22, 0, 0])
+            rotate([0, 90, 0])
+            cylinder(h = 35, d = 6, center = true);
+        
+        translate([side * 40, 0, 0])
+        rotate([0, 90, 0])
+            cube([8, 18, 35], center = true);
+    }
+}
+
+// Cylindrical sensor housing with transparent dome
+module cylindrical_sensor() {
+    color(gray_color) {
+        cylinder(h = 60, d = 30);
+        for (i = [0:5]) {
+            translate([0, 0, 8 + i * 10])
+            difference() {
+                cylinder(h = 2, d = 33);
+                cylinder(h = 3, d = 30);
+            }
+        }
+    }
+    
+    translate([0, 0, 55])
+        color(glass_color, glass_alpha)
+            sphere(d = 30);
+}
+
+// Rain gauge box
+module rain_gauge_box() {
+    // Main rectangular body
+    color(plastic_color)
+        cube([90, 45, 60], center = true);
+
+    // Funnel + drain hole
+    color(lightgray_color, 0.9)
+    difference() {
+        translate([0, 0, 30])
+            cube([90, 45, 5], center = true);
+        
+        translate([0, 0, 32])
+        rotate([180, 0, 0])
+        linear_extrude(height = 8, scale = 0.85)
+        square([88, 43], center = true);
+        
+        translate([0, 0, 28])
+            cylinder(h = 8, r = 3, center = false);
+    }
+}

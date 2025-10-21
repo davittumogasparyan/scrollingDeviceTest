@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "version": 4.6,
+    "type": "Object",
+    "generator": "Object3D.toJSON"
+  },
+  "object": {
+    "uuid": "5ac1b8e8-6979-4738-a37b-e421e0585269",
+    "type": "PerspectiveCamera",
+    "layers": 1,
+    "matrix": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      5.76,
+      2.44,
+      7.25,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "fov": 45,
+    "zoom": 1,
+    "near": 0.1,
+    "far": 10000,
+    "focus": 10,
+    "aspect": 1.4828693790149894,
+    "filmGauge": 35,
+    "filmOffset": 0
+  }
+}
