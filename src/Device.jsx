@@ -6,12 +6,1051 @@ import React, { useRef } from 'react'
 import { useGLTF } from '@react-three/drei'
 
 export function Device(props) {
-  const { nodes, materials } = useGLTF('/finalDeviceOpenscad.glb')
+  const { nodes, materials } = useGLTF('/iHopeThisIsIt.glb')
   return (
-    <group scale={[0.012, 0.012, 0.012]} {...props} dispose={null}>
-      <mesh castShadow receiveShadow geometry={nodes.Node1.geometry} material={materials.x1} />
+    <group {...props} dispose={null}>
+      <group position={[0, 0.896, -0.575]} rotation={[Math.PI, -0.003, Math.PI]} scale={5.951}>
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Part023.geometry}
+          material={materials.mat_0}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Part024.geometry}
+          material={materials.mat_1}
+          position={[-0.001, 0.015, 0]}
+          rotation={[0, 0, 0.249]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Part025.geometry}
+          material={materials.mat_2}
+          position={[0, 0.057, 0]}
+        />
+      </group>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.First_Shell.geometry}
+        material={nodes.First_Shell.material}
+        position={[-0.002, 1.065, 0.274]}
+        rotation={[1.576, 0, 0]}
+        scale={[0.004, 0.004, 0.005]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Shell_1.geometry}
+        material={nodes.Shell_1.material}
+        position={[-0.002, 1.065, 0.274]}
+        rotation={[1.576, 0, 0]}
+        scale={[0.004, 0.004, 0.005]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Shell_2.geometry}
+        material={nodes.Shell_2.material}
+        position={[-0.002, 1.065, 0.274]}
+        rotation={[1.576, 0, 0]}
+        scale={[0.004, 0.004, 0.005]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Top_Shell.geometry}
+        material={nodes.Top_Shell.material}
+        position={[-0.002, 1.533, 0.274]}
+        rotation={[1.576, 0, 0]}
+        scale={[0.004, 0.004, 0.005]}
+      />
+      <group position={[-0.588, 2.693, 0]} scale={2.271}>
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Part026.geometry}
+          material={materials['mat_0.004']}
+          position={[0.042, 0, 0.055]}
+          rotation={[Math.PI, -0.688, 0]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Part035.geometry}
+          material={materials.mat_1}
+          position={[-0.003, -0.009, 0]}
+          rotation={[Math.PI, -1.047, Math.PI]}
+          scale={[1.199, 0.72, 1.199]}
+        />
+      </group>
+      <group position={[0.907, 2.565, 0]} scale={2.709}>
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Part020.geometry}
+          material={materials.mat_0}
+          position={[-0.098, 0.046, -0.001]}
+          rotation={[Math.PI, -0.063, Math.PI]}
+          scale={0.914}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Part021.geometry}
+          material={materials.mat_1}
+          position={[-0.109, 0.024, 0]}
+          rotation={[0, 0.719, 0]}
+          scale={0.914}
+        />
+      </group>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.BaseFeature001.geometry}
+        material={materials['mat_0.006']}
+        position={[-0.002, 1.874, 0.263]}
+        rotation={[1.6, 0, 0]}
+        scale={122.92}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cube003.geometry}
+        material={materials.mat_1}
+        position={[0, 0.874, -0.031]}
+        scale={0.023}
+      />
+      <group position={[-0.556, 2.566, 0.281]} scale={4.211}>
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Board.geometry}
+          material={materials['mat_0.001']}
+          position={[0.229, 0.03, -0.034]}
+          scale={0.469}
+        />
+        <group
+          position={[0.278, 0.03, -0.06]}
+          rotation={[Math.PI / 2, 0, -Math.PI / 2]}
+          scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW105_1'].geometry}
+            material={materials.mat_6}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW105_2'].geometry}
+            material={materials.mat_7}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW105_3'].geometry}
+            material={materials.mat_8}
+          />
+        </group>
+        <group
+          position={[0.273, 0.03, -0.062]}
+          rotation={[Math.PI / 2, 0, -Math.PI / 4]}
+          scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW104_1'].geometry}
+            material={materials.mat_6}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW104_2'].geometry}
+            material={materials.mat_7}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW104_3'].geometry}
+            material={materials.mat_8}
+          />
+        </group>
+        <group position={[0.271, 0.03, -0.067]} rotation={[Math.PI / 2, 0, 0]} scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW103_1'].geometry}
+            material={materials.mat_6}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW103_2'].geometry}
+            material={materials.mat_7}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW103_3'].geometry}
+            material={materials.mat_8}
+          />
+        </group>
+        <group
+          position={[0.273, 0.03, -0.072]}
+          rotation={[Math.PI / 2, 0, Math.PI / 4]}
+          scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW102_1'].geometry}
+            material={materials.mat_6}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW102_2'].geometry}
+            material={materials.mat_7}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW102_3'].geometry}
+            material={materials.mat_8}
+          />
+        </group>
+        <group
+          position={[0.278, 0.03, -0.074]}
+          rotation={[Math.PI / 2, 0, Math.PI / 2]}
+          scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW101_1'].geometry}
+            material={materials.mat_6}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW101_2'].geometry}
+            material={materials.mat_7}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW101_3'].geometry}
+            material={materials.mat_8}
+          />
+        </group>
+        <group position={[0.283, 0.03, -0.072]} rotation={[Math.PI / 2, 0, 2.356]} scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW100_1'].geometry}
+            material={materials.mat_6}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW100_2'].geometry}
+            material={materials.mat_7}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW100_3'].geometry}
+            material={materials.mat_8}
+          />
+        </group>
+        <group position={[0.285, 0.03, -0.067]} rotation={[Math.PI / 2, 0, Math.PI]} scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW099_1'].geometry}
+            material={materials.mat_6}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW099_2'].geometry}
+            material={materials.mat_7}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW099_3'].geometry}
+            material={materials.mat_8}
+          />
+        </group>
+        <group position={[0.283, 0.03, -0.062]} rotation={[Math.PI / 2, 0, -2.356]} scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW98_1'].geometry}
+            material={materials.mat_6}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW98_2'].geometry}
+            material={materials.mat_7}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW98_3'].geometry}
+            material={materials.mat_8}
+          />
+        </group>
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Extruded.geometry}
+          material={materials.mat_9}
+          position={[0.269, 0.03, -0.07]}
+          scale={0.469}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Extruded001.geometry}
+          material={materials.mat_9}
+          position={[0.268, 0.03, -0.07]}
+          scale={0.469}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cylinder004.geometry}
+          material={materials.mat_10}
+          position={[0.269, 0.03, -0.07]}
+          rotation={[Math.PI, 0, Math.PI]}
+          scale={0.469}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.Cylinder001.geometry}
+          material={materials.mat_10}
+          position={[0.268, 0.03, -0.07]}
+          rotation={[Math.PI, 0, Math.PI]}
+          scale={0.469}
+        />
+        <group
+          position={[0.28, 0.029, -0.058]}
+          rotation={[Math.PI / 2, 0, -Math.PI / 2]}
+          scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007_1'].geometry}
+            material={materials['mat_1.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007_2'].geometry}
+            material={materials['mat_2.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007_3'].geometry}
+            material={materials.mat_3}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007_4'].geometry}
+            material={materials.mat_4}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007_5'].geometry}
+            material={materials.mat_5}
+          />
+        </group>
+        <group
+          position={[0.273, 0.029, -0.059]}
+          rotation={[Math.PI / 2, 0, -Math.PI / 4]}
+          scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)006_1'].geometry}
+            material={materials['mat_1.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)006_2'].geometry}
+            material={materials['mat_2.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)006_3'].geometry}
+            material={materials.mat_3}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)006_4'].geometry}
+            material={materials.mat_4}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)006_5'].geometry}
+            material={materials.mat_5}
+          />
+        </group>
+        <group position={[0.268, 0.029, -0.065]} rotation={[Math.PI / 2, 0, 0]} scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)005_1'].geometry}
+            material={materials['mat_1.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)005_2'].geometry}
+            material={materials['mat_2.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)005_3'].geometry}
+            material={materials.mat_3}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)005_4'].geometry}
+            material={materials.mat_4}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)005_5'].geometry}
+            material={materials.mat_5}
+          />
+        </group>
+        <group
+          position={[0.27, 0.029, -0.072]}
+          rotation={[Math.PI / 2, 0, Math.PI / 4]}
+          scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)004_1'].geometry}
+            material={materials['mat_1.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)004_2'].geometry}
+            material={materials['mat_2.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)004_3'].geometry}
+            material={materials.mat_3}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)004_4'].geometry}
+            material={materials.mat_4}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)004_5'].geometry}
+            material={materials.mat_5}
+          />
+        </group>
+        <group
+          position={[0.276, 0.029, -0.076]}
+          rotation={[Math.PI / 2, 0, Math.PI / 2]}
+          scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)003_1'].geometry}
+            material={materials['mat_1.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)003_2'].geometry}
+            material={materials['mat_2.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)003_3'].geometry}
+            material={materials.mat_3}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)003_4'].geometry}
+            material={materials.mat_4}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)003_5'].geometry}
+            material={materials.mat_5}
+          />
+        </group>
+        <group position={[0.283, 0.029, -0.075]} rotation={[Math.PI / 2, 0, 2.356]} scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)002_1'].geometry}
+            material={materials['mat_1.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)002_2'].geometry}
+            material={materials['mat_2.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)002_3'].geometry}
+            material={materials.mat_3}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)002_4'].geometry}
+            material={materials.mat_4}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)002_5'].geometry}
+            material={materials.mat_5}
+          />
+        </group>
+        <group position={[0.287, 0.029, -0.069]} rotation={[Math.PI / 2, 0, Math.PI]} scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)001_1'].geometry}
+            material={materials['mat_1.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)001_2'].geometry}
+            material={materials['mat_2.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)001_3'].geometry}
+            material={materials.mat_3}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)001_4'].geometry}
+            material={materials.mat_4}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)001_5'].geometry}
+            material={materials.mat_5}
+          />
+        </group>
+        <group position={[0.285, 0.029, -0.062]} rotation={[Math.PI / 2, 0, -2.356]} scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)_1'].geometry}
+            material={materials['mat_1.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)_2'].geometry}
+            material={materials['mat_2.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)_3'].geometry}
+            material={materials.mat_3}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)_4'].geometry}
+            material={materials.mat_4}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)_5'].geometry}
+            material={materials.mat_5}
+          />
+        </group>
+      </group>
+      <group position={[-0.189, 2.611, -0.292]} rotation={[Math.PI / 2, 0, 0]} scale={2.499}>
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.kapak.geometry}
+          material={materials.mat_1}
+          position={[-0.201, 0.06, -0.028]}
+          rotation={[-Math.PI / 2, -0.937, -Math.PI / 2]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.kapak001.geometry}
+          material={materials.mat_1}
+          position={[-0.186, 0.173, -0.028]}
+          rotation={[-Math.PI / 2, 1.158, -Math.PI / 2]}
+        />
+        <mesh
+          castShadow
+          receiveShadow
+          geometry={nodes.kapak002.geometry}
+          material={materials.mat_1}
+          position={[-0.095, 0.111, -0.028]}
+          rotation={[Math.PI / 2, -0.111, Math.PI / 2]}
+        />
+      </group>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.LTR390001.geometry}
+        material={materials.Material}
+        position={[-0.039, 1.912, 0.261]}
+        scale={0.03}
+      />
+      <group position={[-1.179, 1.801, 0.522]} scale={4.211}>
+        <group
+          position={[0.268, 0.022, -0.06]}
+          rotation={[Math.PI / 2, 0, -Math.PI / 2]}
+          scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW105001_1'].geometry}
+            material={materials['mat_6.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW105001_2'].geometry}
+            material={materials['mat_7.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW105001_3'].geometry}
+            material={materials['mat_8.001']}
+          />
+        </group>
+        <group position={[0.277, 0.021, -0.056]} rotation={[1.431, -0.005, 3.115]} scale={0.32}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_1'].geometry}
+            material={materials['mat_1.005']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_2'].geometry}
+            material={materials['mat_2.002']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_3'].geometry}
+            material={materials['mat_3.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_4'].geometry}
+            material={materials['mat_4.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_5'].geometry}
+            material={materials['mat_5.001']}
+          />
+        </group>
+        <group position={[0.281, 0.021, -0.056]} rotation={[1.431, -0.005, 3.115]} scale={0.32}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_1'].geometry}
+            material={materials['mat_1.005']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_2'].geometry}
+            material={materials['mat_2.002']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_3'].geometry}
+            material={materials['mat_3.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_4'].geometry}
+            material={materials['mat_4.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_5'].geometry}
+            material={materials['mat_5.001']}
+          />
+        </group>
+        <group position={[0.284, 0.021, -0.056]} rotation={[1.431, -0.005, 3.115]} scale={0.32}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_1'].geometry}
+            material={materials['mat_1.005']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_2'].geometry}
+            material={materials['mat_2.002']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_3'].geometry}
+            material={materials['mat_3.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_4'].geometry}
+            material={materials['mat_4.001']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['SW3dPS-AXIAL_RESISTOR(025W)007001_5'].geometry}
+            material={materials['mat_5.001']}
+          />
+        </group>
+      </group>
+      <group position={[-1.075, 1.801, 0.522]} scale={4.211}>
+        <group
+          position={[0.268, 0.022, -0.06]}
+          rotation={[Math.PI / 2, 0, -Math.PI / 2]}
+          scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW105002_1'].geometry}
+            material={materials['mat_6.002']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW105002_2'].geometry}
+            material={materials['mat_7.002']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW105002_3'].geometry}
+            material={materials['mat_8.002']}
+          />
+        </group>
+      </group>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cube.geometry}
+        material={materials['Material.001']}
+        position={[-0.03, 1.888, 0.255]}
+        scale={-0.005}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cube005.geometry}
+        material={materials['Material.005']}
+        position={[0.028, 1.888, 0.255]}
+        scale={-0.005}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.LTR390_Text.geometry}
+        material={materials['Material.006']}
+        position={[-0.02, 1.893, 0.245]}
+        scale={0.261}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cube007.geometry}
+        material={nodes.Cube007.material}
+        position={[0, 1.797, 0.113]}
+        scale={0.062}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cylinder005.geometry}
+        material={nodes.Cylinder005.material}
+        position={[0, 1.293, 0.272]}
+        scale={-0.221}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Shell_2001.geometry}
+        material={nodes.Shell_2001.material}
+        position={[-0.002, 1.142, 0.274]}
+        rotation={[1.576, 0, 0]}
+        scale={[0.004, 0.004, 0.005]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Shell_2002.geometry}
+        material={nodes.Shell_2002.material}
+        position={[-0.002, 1.22, 0.274]}
+        rotation={[1.576, 0, 0]}
+        scale={[0.004, 0.004, 0.005]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Shell_2003.geometry}
+        material={nodes.Shell_2003.material}
+        position={[-0.002, 1.299, 0.274]}
+        rotation={[1.576, 0, 0]}
+        scale={[0.004, 0.004, 0.005]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Shell_2004.geometry}
+        material={nodes.Shell_2004.material}
+        position={[-0.002, 1.378, 0.274]}
+        rotation={[1.576, 0, 0]}
+        scale={[0.004, 0.004, 0.005]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Shell_2005.geometry}
+        material={nodes.Shell_2005.material}
+        position={[-0.002, 1.456, 0.274]}
+        rotation={[1.576, 0, 0]}
+        scale={[0.004, 0.004, 0.005]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Shell_2006.geometry}
+        material={nodes.Shell_2006.material}
+        position={[-0.002, 1.535, 0.274]}
+        rotation={[1.576, 0, 0]}
+        scale={[0.004, 0.004, 0.005]}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cube004.geometry}
+        material={materials['Material.001']}
+        position={[-0.03, 1.888, 0.274]}
+        scale={-0.005}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cube006.geometry}
+        material={materials['Material.005']}
+        position={[0.003, 1.888, 0.255]}
+        rotation={[0, Math.PI / 2, 0]}
+        scale={-0.005}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cylinder003.geometry}
+        material={materials.mat_0}
+        position={[-0.594, 2.618, 0]}
+        scale={0.055}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cube008.geometry}
+        material={materials['mat_0.001']}
+        position={[-0.599, 2.564, 0.003]}
+        scale={0.047}
+      />
+      <group position={[-1.98, 2.489, 0.658]} scale={4.211}>
+        <group position={[0.327, 0.02, -0.156]} rotation={[Math.PI / 2, 0, -0.004]} scale={0.469}>
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW102001_1'].geometry}
+            material={materials['mat_6.003']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW102001_2'].geometry}
+            material={materials['mat_7.003']}
+          />
+          <mesh
+            castShadow
+            receiveShadow
+            geometry={nodes['User_Library-BYW102001_3'].geometry}
+            material={materials['mat_8.003']}
+          />
+        </group>
+      </group>
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes['m5-screw-95002'].geometry}
+        material={materials['Material.007']}
+        position={[-0.626, 2.57, -0.014]}
+        rotation={[-Math.PI, 0, 0]}
+        scale={0.001}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes['m5-screw-95003'].geometry}
+        material={materials['Material.008']}
+        position={[-0.562, 2.57, 0.018]}
+        rotation={[-Math.PI, 0, 0]}
+        scale={0.001}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cylinder.geometry}
+        material={materials['Material.003']}
+        position={[0, 1.372, 0]}
+        scale={-0.032}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.schelle.geometry}
+        material={materials.mat_1}
+        position={[0, 0.873, -0.002]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        scale={0.003}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.schelle001.geometry}
+        material={materials.mat_1}
+        position={[0, 0.873, -0.002]}
+        rotation={[Math.PI / 2, 0, 0]}
+        scale={0.003}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cube001.geometry}
+        material={nodes.Cube001.material}
+        position={[0, 1.806, 0.101]}
+        scale={0.07}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes['m5-nut-105'].geometry}
+        material={materials['Material.004']}
+        position={[0.07, 0.873, -0.033]}
+        rotation={[Math.PI / 2, 0, 0]}
+        scale={0.002}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes['m5-screw-95'].geometry}
+        material={materials['Material.004']}
+        position={[-0.07, 0.873, -0.022]}
+        rotation={[Math.PI / 2, 0, 0]}
+        scale={0.002}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes['m5-screw-95001'].geometry}
+        material={materials['Material.004']}
+        position={[0.07, 0.873, -0.022]}
+        rotation={[Math.PI / 2, 0, 0]}
+        scale={0.002}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes['m5-nut-105001'].geometry}
+        material={materials['Material.004']}
+        position={[-0.07, 0.873, -0.033]}
+        rotation={[Math.PI / 2, 0, 0]}
+        scale={0.002}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cube002.geometry}
+        material={materials.mat_1}
+        position={[0, 2.431, -0.031]}
+        scale={-0.058}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cylinder001_1.geometry}
+        material={materials.mat_1}
+        position={[0.612, 2.511, 0]}
+        scale={0.058}
+      />
+      <mesh
+        castShadow
+        receiveShadow
+        geometry={nodes.Cylinder002.geometry}
+        material={materials.mat_1}
+        position={[-0.594, 2.503, 0]}
+        scale={0.058}
+      />
     </group>
   )
 }
 
-useGLTF.preload('/finalDeviceOpenscad.glb')
+useGLTF.preload('/iHopeThisIsIt.glb')
